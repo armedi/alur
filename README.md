@@ -17,9 +17,9 @@ Frontier models are great and expensive. Most coding work doesn't need them.
   before declaring done) the agent asks a cheap *decision model* whether the
   task needs a frontier model. If yes, it gets a plan, a review, or a full
   handoff to a frontier model. If not, it keeps going.
-- **Spend subscriptions before API tokens.** Frontier models come from
-  subscriptions I already pay for. The scarce resource is the rolling usage
-  window, not money.
+- **Entry-level subscriptions, not API tokens.** Frontier models come from the
+  lowest paid tier of Claude, ChatGPT, and Google AI, one each. Their usage
+  limits are tight, so every frontier call has to earn its place.
 - **Take turns.** One VPS, one queue. Tasks run one after another instead of
   all at once. That fits a small machine and spreads frontier usage across
   usage windows instead of burning through one. Running agents in parallel

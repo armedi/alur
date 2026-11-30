@@ -27,7 +27,6 @@ Frontier models are great and expensive. Most coding work doesn't need them.
   budget, not throughput.
 - **Think on a canvas.** When a plan or a design is easier to see than to read,
   the agent draws it on an infinite canvas instead of writing a wall of text.
-- **A human merges.** Every diff gets read by me before it lands.
 
 ## The flow
 

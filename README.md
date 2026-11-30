@@ -22,7 +22,9 @@ Frontier models are great and expensive. Most coding work doesn't need them.
   window, not money.
 - **Take turns.** One VPS, one queue. Tasks run one after another instead of
   all at once. That fits a small machine and spreads frontier usage across
-  usage windows instead of burning through one.
+  usage windows instead of burning through one. Running agents in parallel
+  gets more done, and with a bigger budget I would. Here the constraint is
+  budget, not throughput.
 - **Think on a canvas.** When a plan or a design is easier to see than to read,
   the agent draws it on an infinite canvas instead of writing a wall of text.
 - **A human merges.** Every diff gets read by me before it lands.
@@ -176,6 +178,9 @@ Gilir finds your running OpenCode service and dispatches `todo` tasks to it.
 When the agent moves a task to `in-review`, review and merge the worktree
 yourself, then `gilir approve`, or `gilir request-changes --message "..."` to
 send it back to the queue.
+
+Have the budget for parallel agents? `gilir service concurrency <n>` runs up to
+`n` tasks at once.
 
 ### 6. SoliDraw (optional)
 

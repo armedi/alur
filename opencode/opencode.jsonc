@@ -1,8 +1,39 @@
+// Reference OpenCode config for the Alur flow. Copy to ~/.config/opencode/opencode.jsonc.
+// My live config adds a few machine-local settings that are left out here.
+// Model IDs are my picks: swap in your own and keep routing/SKILL.md in step.
 {
   "$schema": "https://opencode.ai/config.json",
   "autoupdate": true,
-  "shell": "zsh",
+  // Cheap default worker.
   "model": "commandcode/deepseek/deepseek-v4.1-flash",
+  "plugins": [
+    // Exposes ACP agents as OpenCode models; here Antigravity, for Gemini.
+    {
+      "package": "opencode-acp-provider",
+      "options": {
+        "servers": [
+          {
+            "id": "agy",
+            "name": "Antigravity (ACP)",
+            "setup": "agy update",
+            "command": ["agy", "acp", "--process-per-session"],
+          },
+        ],
+      },
+    },
+    // backstop_check: a cheap decision model decides when to involve a frontier model.
+    {
+      "package": "opencode-backstop",
+      "options": {
+        "decision": {
+          "endpoint": "https://api.commandcode.ai/provider/v1/systemone",
+          "model": "typesafe/jev",
+          "integration": "commandcode",
+        },
+        "activeModels": ["*deepseek*"],
+      },
+    },
+  ],
   "agents": {
     "explore": {
       "model": "commandcode/deepseek/deepseek-v4.1-flash",
@@ -13,6 +44,7 @@
         { "action": "question", "resource": "*", "effect": "deny" },
       ],
     },
+    // Read-only frontier advisor that backstop's plan and review escalations go to.
     "oracle": {
       "description": "Read-only frontier advisor for planning, root-cause diagnosis, diff review, and independent second opinions. Select a frontier model per routing at dispatch.",
       "mode": "subagent",
@@ -32,5 +64,5 @@
         { "action": "read", "resource": "*.env.example", "effect": "allow" },
       ],
     },
-  }
+  },
 }

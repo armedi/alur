@@ -20,9 +20,10 @@ disable-model-invocation: true
 
    - **`--model`:** pass it only when the invocation includes `--model <model>`, as-is; otherwise
      the session runs on OpenCode's default model.
-   - **Prompt:** the launched agent has none of this conversation, so the prompt stands alone: the
-     outcome, the files and facts it needs, constraints, and completion criteria. Ask the agent to
-     commit its work.
+   - **Prompt:** the launched agent has none of this conversation and weaker judgement than yours,
+     so the prompt leaves it nothing to find or decide again: the outcome, the files and facts it
+     needs, every decision already made with its reason, constraints, and completion criteria. Ask
+     the agent to commit its work.
    - `<title>`: names the session, the worktree, and its new branch. Write a headline naming the
      change, e.g. `Fix login redirect loop`, distinct from its siblings at a glance.
 

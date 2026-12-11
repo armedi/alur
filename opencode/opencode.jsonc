@@ -44,7 +44,7 @@
         { "action": "question", "resource": "*", "effect": "deny" },
       ],
     },
-    // Read-only frontier advisor that backstop's plan and review escalations go to.
+    // Read-only frontier advisor that backstop's plan, diagnose, and review checks go to.
     "oracle": {
       "description": "Read-only frontier advisor for planning, root-cause diagnosis, diff review, and independent second opinions. Select a frontier model per routing at dispatch.",
       "mode": "subagent",

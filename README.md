@@ -15,8 +15,8 @@ Frontier models are great and expensive. Most coding work doesn't need them.
   to the cheap model.
 - **Escalate deliberately.** At three points (before editing, when stuck,
   before declaring done) the agent asks a cheap *decision model* whether the
-  task needs a frontier model. If yes, it gets a plan, a review, or a full
-  handoff to a frontier model. If not, it keeps going.
+  task needs a frontier model. If yes, it gets a plan, a diagnosis, a review, or
+  a full escalation to a frontier model. If not, it keeps going.
 - **Entry-level subscriptions, not API tokens.** Frontier models come from the
   lowest paid tier of Claude, ChatGPT, and Google AI, one each. Their usage
   limits are tight, so every frontier call has to earn its place.
@@ -40,7 +40,8 @@ Gilir queue ── one task at a time ──▶ OpenCode session on its own work
                      backstop_check: pre-edit / stuck / pre-done
                      ├─ proceed  → keep going on DeepSeek
                      ├─ plan     → frontier oracle writes a plan (read-only)
-                     ├─ handoff  → frontier agent does the task
+                     ├─ diagnose → frontier oracle diagnoses a stuck failure
+                     ├─ escalate → frontier agent does the task
                      └─ review   → oracle from a different model maker
                                     reviews the diff
                                           │
@@ -59,7 +60,7 @@ its own worktree, and `/land` merges it back.
 | Piece | What it does |
 |---|---|
 | [OpenCode](https://opencode.ai) | The agent harness everything runs in |
-| [opencode-backstop](https://github.com/armedi/opencode-backstop) | `backstop_check`: asks a cheap decision model whether to escalate |
+| [opencode-backstop](https://github.com/armedi/opencode-backstop) | `backstop_check`: asks a cheap decision model when to involve a frontier model |
 | [opencode-acp-provider](https://github.com/armedi/opencode-acp-provider) | Adds ACP agents (e.g. Antigravity) as OpenCode models, for frontier models OpenCode can't reach natively |
 | [Gilir](https://github.com/armedi/gilir) | Task queue that dispatches tasks to OpenCode one at a time, with a web dashboard and a review step |
 | [SoliDraw](https://github.com/armedi/solidraw) | Infinite canvas where diagrams are SolidJS code, so agents can draw and you can edit |
@@ -214,9 +215,6 @@ Bundled with my tools: `backstop` (inside opencode-backstop), `gilir`, and
 |---|---|
 | [cursor/plugins](https://github.com/cursor/plugins) (pstack) | All `principle-*` skills. `principles` routes to most of them; the rest load on their own when their description matches |
 | [mattpocock/skills](https://github.com/mattpocock/skills) | `handoff`, `research`, `wait-what`, `writing-for-agents` |
-
-mattpocock's `handoff` (write a handoff doc for a new session) is not backstop's
-`handoff` action (give the task to a frontier model).
 
 ## Make it yours
 

@@ -21,16 +21,16 @@ failure is evidence for your next `backstop` checkpoint.
 The **frontier chain** is `opus#high` → `sol#high` → `neon#high`, with your own model moved last.
 Skip unavailable or excluded providers.
 
-A **consult** (planning, root-cause diagnosis, diff review; backstop `plan`) goes to a fresh
+A **consult** (planning, root-cause diagnosis; backstop `plan` or `diagnose`) goes to a fresh
 `oracle` on the first model in the frontier chain.
 
-A **second opinion** (backstop `review`) is a consult that must be independent: take the first
-model in the frontier chain whose maker differs from the planner (the `plan` round's model, else
-you) and the builder (whoever wrote the diff). If none qualifies, report that no independent
-`oracle` is available.
+A **second opinion** (diff review; backstop `review`) is a consult that must be independent: take
+the first model in the frontier chain whose maker differs from the advisor (the consult round's
+model, else you) and the builder (whoever wrote the diff). If none qualifies, report that no
+independent `oracle` is available.
 
-A **handoff** (backstop `handoff`) gives the task's execution to `general` on the first model in
-the frontier chain.
+An **escalation** (backstop `escalate`) gives the task's execution to `general` on the first model
+in the frontier chain.
 
 ## Models
 

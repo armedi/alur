@@ -155,8 +155,8 @@ Frontier sessions don't second-guess themselves.
 
 ```sh
 npx skills add armedi/alur
-npx skills add cursor/plugins      # choose all principle-* skills
-npx skills add mattpocock/skills   # choose handoff, research, wait-what, writing-for-agents
+npx skills add backnotprop/pstack  # choose all principle-* skills, plus the pstack skills listed below
+npx skills add mattpocock/skills   # choose handoff, research, writing-for-agents
 ```
 
 Then edit the model table in [`skills/routing/SKILL.md`](skills/routing/SKILL.md)
@@ -213,8 +213,8 @@ Bundled with my tools: `backstop` (inside opencode-backstop), `gilir`, and
 
 | Source | Skills |
 |---|---|
-| [cursor/plugins](https://github.com/cursor/plugins) (pstack) | All `principle-*` skills. `principles` routes to most of them; the rest load on their own when their description matches |
-| [mattpocock/skills](https://github.com/mattpocock/skills) | `handoff`, `research`, `wait-what`, `writing-for-agents` |
+| [backnotprop/pstack](https://github.com/backnotprop/pstack) (standalone mirror of [cursor/plugins](https://github.com/cursor/plugins/tree/main/pstack) pstack) | All `principle-*` skills. `principles` routes to most of them; the rest load on their own when their description matches. Plus commands I type myself: `bro`, `correct`, `how`, `in-your-own-words`, `no-comments`, `recall`, `reflect`, `reframe`, `sharpen`, `show-me-your-work`, `teach`, `why`, and `unslop`, which `teach`, `recall`, and `show-me-your-work` write through. None of them runs unless called |
+| [mattpocock/skills](https://github.com/mattpocock/skills) | `handoff`, `research`, `writing-for-agents` |
 
 ## Make it yours
 

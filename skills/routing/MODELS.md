@@ -5,8 +5,7 @@ The evidence behind the model choices and the frontier chain order in [`SKILL.md
 Scores with API-priced USD cost per task (checked 2026-12-18): FrontierCode 2.0 (would a maintainer
 merge the change) from [Cognition](https://cognition.com/frontiercode) and
 [Artificial Analysis](https://artificialanalysis.ai/evaluations/frontiercode-2-0) (AA). Models:
-DeepSeek V4.1 Flash 1214, GPT-6.2 Sol, Claude Opus 5.5, and Gemini 4 Neon. Cognition has not
-listed DeepSeek 1214 yet, and AA has not published its high-effort cost.
+DeepSeek V4.1 Flash 1214, GPT-6.2 Sol, Claude Opus 5.5, and Gemini 4 Neon.
 
 | Model#effort | FrontierCode: Cognition | FrontierCode: AA |
 |---|---|---|

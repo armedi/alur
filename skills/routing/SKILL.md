@@ -18,7 +18,7 @@ would flood your context. Send only what a fresh agent can finish from the promp
 keep work that hangs on what you learned this session. If it fails, take the work back; its
 failure is evidence for your next `backstop` checkpoint.
 
-The **frontier chain** is `opus#high` → `sol#high` → `neon#high`, with your own model moved last.
+The **frontier chain** is `opus#high` → `neon#high` → `astra#high`, with your own model moved last.
 Skip unavailable or excluded providers.
 
 A **consult** (planning, root-cause diagnosis; backstop `plan` or `diagnose`) goes to a fresh
@@ -41,7 +41,7 @@ benchmarks behind the chain order.
 | Model | Effort override | Maker | OpenCode model ID |
 |---|---|---|---|
 | deepseek | — | DeepSeek | `commandcode/deepseek/deepseek-v4.1-flash` |
-| sol | high | OpenAI | `openai/gpt-6.2-sol` |
+| astra | high | OpenAI | `openai/gpt-6.3-astra` |
 | opus | high | Anthropic | `claude-agent/opus` |
 | neon | high | Google | `acp-agy/gemini-4-neon` |
 
